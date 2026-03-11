@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Youth - Barangay Youth Registry</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-users-gear"></i>
+                <span>BYRTS</span>
+            </div>
+            <button class="btn btn-link sidebar-toggle d-md-none" id="sidebarToggle">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <ul class="nav flex-column sidebar-nav">
+            <li class="nav-item">
+                <a class="nav-link" href="dashboard.html">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="youth.html">
+                    <i class="fas fa-users"></i>
+                    <span>Youth Registry</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link active" href="add-youth.html">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Add Youth</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="events.html">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Events & Programs</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="reports.html">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Reports</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="activity-log.html">
+                    <i class="fas fa-history"></i>
+                    <span>Activity Log</span>
+                </a>
+            </li>
+            <li class="nav-item mt-auto">
+                <a class="nav-link logout-link" href="#" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-light top-nav">
+            <div class="container-fluid">
+                <button class="btn btn-link sidebar-toggle d-md-none" id="mobileSidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <span class="navbar-brand d-md-none">Add Youth</span>
+                
+                <div class="d-flex align-items-center ms-auto">
+                    <div class="user-info d-none d-sm-flex">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="currentUser">Admin</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Add Youth Content -->
+        <div class="content-wrapper">
+            <div class="container-fluid">
+                <!-- Page Header -->
+                <div class="page-header" data-aos="fade-down">
+                    <h2><i class="fas fa-user-plus me-2"></i>Add New Youth</h2>
+                    <p class="text-muted">Register a new youth to the system</p>
+                </div>
+
+                <!-- Add Youth Form -->
+                <div class="row">
+                    <div class="col-lg-8 mx-auto" data-aos="fade-up" data-aos-delay="100">
+                        <div class="form-card">
+                            <div class="card-header">
+                                <h5><i class="fas fa-id-card me-2"></i>Youth Information</h5>
+                            </div>
+                            
+                            <form id="addYouthForm">
+                                <!-- Youth ID (Auto-generated) -->
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">
+                                            <i class="fas fa-hashtag me-2"></i>Youth ID
+                                        </label>
+                                        <input type="text" class="form-control" id="youthId" readonly>
+                                        <small class="text-muted">Auto-generated</small>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">
+                                            <i class="fas fa-birthday-cake me-2"></i>Age
+                                        </label>
+                                        <input type="text" class="form-control" id="age" readonly>
+                                        <small class="text-muted">Auto-calculated from birthdate</small>
+                                    </div>
+                                </div>
+
+                                <!-- Name Fields -->
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <label for="firstName" class="form-label">
+                                            <i class="fas fa-user me-2"></i>First Name <span class="text-danger">*</span>
+                                        </label>
+                                        <input type="text" class="form-control" id="firstName" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="middleName" class="form-label">
+                                            <i class="fas fa-user me-2"></i>Middle Name
+                                        </label>
+                                        <input type="text" class="form-control" id="middleName">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="lastName" class="form-label">
+                                            <i class="fas fa-user me-2"></i>Last Name <span class="text-danger">*</span>
+                                        </label>
+                                        <input type="text" class="form-control" id="lastName" required>
+                                    </div>
+                                </div>
+
+                                <!-- Birthdate and Gender -->
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="birthdate" class="form-label">
+                                            <i class="fas fa-calendar-alt me-2"></i>Birthdate <span class="text-danger">*</span>
+                                        </label>
+                                        <input type="date" class="form-control" id="birthdate" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="gender" class="form-label">
+                                            <i class="fas fa-venus-mars me-2"></i>Gender <span class="text-danger">*</span>
+                                        </label>
+                                        <select class="form-select" id="gender" required>
+                                            <option value="">Select Gender</option>
+                                            <option value="Male">Male</option>
+                                            <option value="Female">Female</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Address -->
+                                <div class="mb-3">
+                                    <label for="address" class="form-label">
+                                        <i class="fas fa-home me-2"></i>Address <span class="text-danger">*</span>
+                                    </label>
+                                    <textarea class="form-control" id="address" rows="2" required></textarea>
+                                </div>
+
+                                <!-- Barangay -->
+                                <div class="mb-3">
+                                    <label for="barangay" class="form-label">
+                                        <i class="fas fa-map-marker-alt me-2"></i>Barangay <span class="text-danger">*</span>
+                                    </label>
+                                    <select class="form-select" id="barangay" required>
+                                        <option value="">Select Barangay</option>
+                                        <option value="Dalakit">Dalakit</option>
+                                        <option value="Poblacion">Poblacion</option>
+                                        <option value="Tinago">Tinago</option>
+                                        <option value="Burgos">Burgos</option>
+                                        <option value="Mabini">Mabini</option>
+                                        <option value="Rizal">Rizal</option>
+                                        <option value="San Roque">San Roque</option>
+                                        <option value="Santa Cruz">Santa Cruz</option>
+                                    </select>
+                                </div>
+
+                                <!-- Contact Information -->
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="contact" class="form-label">
+                                            <i class="fas fa-phone me-2"></i>Contact Number
+                                        </label>
+                                        <input type="tel" class="form-control" id="contact" placeholder="09123456789">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="email" class="form-label">
+                                            <i class="fas fa-envelope me-2"></i>Email Address
+                                        </label>
+                                        <input type="email" class="form-control" id="email" placeholder="example@email.com">
+                                    </div>
+                                </div>
+
+                                <!-- Status -->
+                                <div class="mb-4">
+                                    <label for="status" class="form-label">
+                                        <i class="fas fa-toggle-on me-2"></i>Status <span class="text-danger">*</span>
+                                    </label>
+                                    <select class="form-select" id="status" required>
+                                        <option value="Active">Active</option>
+                                        <option value="Inactive">Inactive</option>
+                                    </select>
+                                </div>
+
+                                <!-- Alert Messages -->
+                                <div class="alert alert-success d-none" id="successAlert" role="alert">
+                                    <i class="fas fa-check-circle me-2"></i>Youth record added successfully!
+                                </div>
+                                <div class="alert alert-danger d-none" id="errorAlert" role="alert">
+                                    <i class="fas fa-exclamation-circle me-2"></i>Please fill in all required fields!
+                                </div>
+
+                                <!-- Buttons -->
+                                <div class="d-flex gap-2">
+                                    <button type="submit" class="btn btn-primary flex-fill">
+                                        <i class="fas fa-save me-2"></i>Save Record
+                                    </button>
+                                    <a href="youth.html" class="btn btn-secondary">
+                                        <i class="fas fa-times me-2"></i>Cancel
+                                    </a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Custom JS -->
+    <script src="js/app.js"></script>
+    <script src="js/storage.js"></script>
+</body>
+</html>
